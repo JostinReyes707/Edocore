@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+{% block content %}
+    <h1>📚 Listado de Asignaturas</h1>
+
+    <a href="{% url 'lista_asignatura' %}">➕ Agregar Asignatura</a>
+    <br><br>
+
+    {% if asignaturas %}
+    <table border="1">
+        <thead>
+            <tr>
+                <th>Código</th>
+                <th>Nombre</th>
+                <th>Descripción</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for asignatura in asignaturas %}
+            <tr>
+                <td>{{ asignatura.codigo }}</td>
+                <td>{{ asignatura.nombre }}</td>
+                <td>{{ asignatura.descripcion|default:"Sin descripción" }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+        <p>Aún no hay asignaturas registradas.</p>
+    {% endif %}
+
+{% endblock %}

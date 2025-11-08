@@ -1,0 +1,32 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}ManageOne{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'css/tailwind.css' %}">
+</head>
+<body class="bg-gray-100 min-h-screen">
+
+    <header class="fixed top-0 left-0 w-full bg-white shadow-sm z-50 border-b">
+        <div class="px-4 py-3 flex justify-between items-center">
+            <a href="{% url 'home' %}" 
+               class="text-xl font-bold text-purple-600 hover:text-purple-700">
+                ManageOne
+            </a>
+
+            <div>
+                {% block header_button %}{% endblock %}
+            </div>
+        </div>
+    </header>
+
+    <div class="pt-16">
+        <div class="container mx-auto px-4">
+            {% block content %}{% endblock %}
+        </div>
+    </div>
+
+</body>
+</html>

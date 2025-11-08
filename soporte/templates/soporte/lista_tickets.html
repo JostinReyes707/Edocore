@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1 class="text-2xl font-semibold mb-4">Tickets de Soporte</h1>
+<ul class="bg-white shadow rounded">
+  {% for ticket in object_list %}
+  <li class="p-4 border-b">
+    <a href="{% url 'soporte:detalle_ticket' ticket.pk %}">Ticket #{{ ticket.pk }} - {{ ticket.equipo_content_type }} #{{ ticket.equipo_id }}</a>
+    {% if ticket.atendido %}<span class="ml-4 text-green-600">Atendido</span>{% endif %}
+  </li>
+  {% endfor %}
+</ul>
+{% endblock %}

@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+
+{% block title %}Detalle del Ticket{% endblock %}
+
+{% block content %}
+<div class="bg-white shadow-xl rounded-2xl p-8">
+    <h2 class="text-2xl font-bold text-blue-700 mb-4">Detalles del Ticket</h2>
+
+    <div class="space-y-3">
+        <p><span class="font-semibold text-gray-700">Código:</span> {{ ticket.codigo }}</p>
+        <p><span class="font-semibold text-gray-700">Título:</span> {{ ticket.titulo }}</p>
+        <p><span class="font-semibold text-gray-700">Descripción:</span> {{ ticket.descripcion }}</p>
+        <p><span class="font-semibold text-gray-700">Equipo relacionado:</span> {{ ticket.equipo.nombre }}</p>
+        <p><span class="font-semibold text-gray-700">Fecha de creación:</span> {{ ticket.fecha_creacion }}</p>
+        <p><span class="font-semibold text-gray-700">Estado:</span>
+            <span
+                class="px-2 py-1 rounded-lg {% if ticket.estado == 'Abierto' %}bg-yellow-100 text-yellow-700{% else %}bg-green-100 text-green-700{% endif %}">
+                {{ ticket.estado }}
+            </span>
+        </p>
+        <p><span class="font-semibold text-gray-700">Asignado a:</span> {{ ticket.asignado_a|default:"No asignado" }}
+        </p>
+    </div>
+
+    <div class="mt-8">
+        <a href="{% url 'soporte:lista_tickets' %}"
+            class="bg-blue-700 text-white px-4 py-2 rounded-lg hover:bg-blue-800 transition">
+            ← Volver a la lista
+        </a>
+    </div>
+</div>
+{% endblock %}

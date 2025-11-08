@@ -1,0 +1,27 @@
+{% block title %}Lista de Asignaturas{% endblock %}
+
+{% block content %}
+<h1 class="text-3xl font-bold mb-4">Asignaturas</h1>
+<table class="table w-full border-collapse border border-gray-300">
+    <thead class="bg-gray-200">
+        <tr>
+            <th class="p-2 border">Código</th>
+            <th class="p-2 border">Nombre</th>
+            <th class="p-2 border">Docente</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for asignatura in asignaturas %}
+        <tr class="hover:bg-gray-100">
+            <td class="p-2 border">{{ asignatura.codigo }}</td>
+            <td class="p-2 border">{{ asignatura.nombre }}</td>
+            <td class="p-2 border">{{ asignatura.docente }}</td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="3" class="p-2 text-center">No hay asignaturas registradas.</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

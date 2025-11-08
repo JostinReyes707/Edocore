@@ -1,0 +1,52 @@
+{% extends 'base.html' %}
+
+{% block title %}Estudiantes{% endblock %}
+
+{% block header_button %}
+    <a href="{% url 'gestion_academica:agregar_estudiante' %}" class="btn btn-green">
+        Agregar Estudiante
+    </a>
+{% endblock %}
+
+{% block content %}
+    <h1 class="text-lg font-bold mb-6 text-gray-900">Estudiantes</h1>
+
+    {% if estudiantes %}
+        <div class="bg-white rounded-lg shadow overflow-hidden">
+            <table class="table w-full">
+                <thead>
+                    <tr class="bg-gray-100">
+                        <th class="text-left p-3">Matrícula</th>
+                        <th class="text-left p-3">Nombre</th>
+                        <th class="text-left p-3">Apellido</th>
+                        <th class="text-left p-3">Email</th>
+                        <th class="text-left p-3">Asignaturas Inscritas</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for estudiante in estudiantes %}
+                        <tr class="hover:bg-gray-50 transition">
+                            <td class="p-3">{{ estudiante.matricula }}</td>
+                            <td class="p-3">{{ estudiante.nombre }}</td>
+                            <td class="p-3">{{ estudiante.apellido }}</td>
+                            <td class="p-3">{{ estudiante.email }}</td>
+                            <td class="p-3">
+                                <ul class="list-disc list-inside">
+                                    {% for inscripcion in estudiante.inscripciones.all %}
+                                        <li class="text-sm">
+                                            {{ inscripcion.asignatura.nombre }} (Cód: {{ inscripcion.asignatura.codigo }})
+                                        </li>
+                                    {% empty %}
+                                        <li class="text-gray-500 text-sm">Ninguna</li>
+                                    {% endfor %}
+                                </ul>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% else %}
+        <p class="text-center text-gray-500 py-8">No hay estudiantes registrados.</p>
+    {% endif %}
+{% endblock %}

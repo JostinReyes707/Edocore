@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container mx-auto p-6">
+    <h1 class="text-2xl font-bold mb-4">Inscribir Estudiante en Asignatura</h1>
+
+    <form method="post" class="bg-white p-6 rounded shadow">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit" class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700">
+            Inscribir
+        </button>
+        <button type="submit" class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700">
+            <a href="{% url 'gestion_academica:lista_estudiantes' %}"
+                class="ml-2 text-gray-600 hover:underline">Cancelar
+        </button>
+
+    </form>
+</div>
+{% endblock %}

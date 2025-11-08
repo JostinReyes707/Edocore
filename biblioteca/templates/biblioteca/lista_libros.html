@@ -1,0 +1,53 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Lista de Libros{% endblock %}
+
+{% block content %}
+<div class="container mx-auto mt-8 px-4">
+    <h1 class="text-3xl font-bold text-center mb-6 text-gray-900">
+        Lista de Libros
+    </h1>
+
+    <!-- Botón Agregar Libro -->
+    <div class="flex justify-end mb-4">
+        <a href="{% url 'biblioteca:agregar_libro' %}" class="btn btn-green px-6 py-3 rounded-lg shadow-md">
+            + Agregar Libro
+        </a>
+    </div>
+
+    <!-- Lista de libros -->
+    {% if libros %}
+        <div class="bg-white rounded-lg shadow overflow-hidden">
+            <ul class="divide-y divide-gray-200">
+                {% for libro in libros %}
+                    <li class="p-4 hover:bg-gray-50 transition flex justify-between items-center">
+                        <div>
+                            <h3 class="text-lg font-semibold text-gray-900">{{ libro.titulo }}</h3>
+                            <p class="text-sm text-gray-600">por {{ libro.autor }} • Código: {{ libro.codigo }}</p>
+                        </div>
+                        <div>
+                            {% if libro.disponible %}
+                                <span class="px-3 py-1 text-xs font-medium text-green-700 bg-green-100 rounded-full">
+                                    Disponible
+                                </span>
+                            {% else %}
+                                <span class="px-3 py-1 text-xs font-medium text-red-700 bg-red-100 rounded-full">
+                                    Prestado
+                                </span>
+                            {% endif %}
+                        </div>
+                    </li>
+                {% endfor %}
+            </ul>
+        </div>
+    {% else %}
+        <div class="text-center py-12 bg-white rounded-lg shadow">
+            <p class="text-gray-500">No hay libros registrados aún.</p>
+            <a href="{% url 'biblioteca:agregar_libro' %}" class="mt-4 inline-block btn btn-green">
+                + Agregar el primer libro
+            </a>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

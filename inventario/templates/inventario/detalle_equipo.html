@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+
+{% block title %}Detalle del Equipo{% endblock %}
+
+{% block content %}
+<div class="bg-white shadow-xl rounded-2xl p-8">
+    <h2 class="text-2xl font-bold text-blue-700 mb-4">Detalles del Equipo</h2>
+
+    <div class="grid grid-cols-2 gap-4">
+        <div>
+            <p><span class="font-semibold text-gray-700">Código:</span> {{ equipo.codigo }}</p>
+            <p><span class="font-semibold text-gray-700">Nombre:</span> {{ equipo.nombre }}</p>
+            <p><span class="font-semibold text-gray-700">Categoría:</span> {{ equipo.categoria }}</p>
+        </div>
+        <div>
+            <p><span class="font-semibold text-gray-700">Estado:</span>
+                <span
+                    class="px-2 py-1 rounded-lg {% if equipo.estado == 'Disponible' %}bg-green-100 text-green-700{% else %}bg-red-100 text-red-700{% endif %}">
+                    {{ equipo.estado }}
+                </span>
+            </p>
+            <p><span class="font-semibold text-gray-700">Ubicación:</span> {{ equipo.ubicacion }}</p>
+            <p><span class="font-semibold text-gray-700">Asignado a:</span> {{ equipo.asignado_a|default:"No asignado"
+                }}</p>
+        </div>
+    </div>
+
+    <div class="mt-8">
+        <a href="{% url 'inventario:lista_equipos' %}"
+            class="bg-blue-700 text-white px-4 py-2 rounded-lg hover:bg-blue-800 transition">
+            ← Volver a la lista
+        </a>
+    </div>
+</div>
+{% endblock %}
